@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed test page | Haddtrack Solution Finder</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #F4F5F1; }
+  .fake-nav { background: #000; color: #fff; padding: 20px 32px; font-weight: 600; }
+  .fake-nav small { color: #DAA627; font-weight: 400; margin-left: 12px; }
+  .links { max-width: 1280px; margin: 0 auto; padding: 16px 32px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .fake-footer { background: #000; color: #bbb; padding: 40px 32px; margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="fake-nav">Stand-in for the Webflow page header <small>this page only shows how the embed behaves</small></div>
+<div class="links">
+  Test links (as your Webflow tiles and problem cards would use):
+  <a href="?">Clean start</a>
+  <a href="?pain=nhvr">?pain=nhvr</a>
+  <a href="?pain=cameras">?pain=cameras</a>
+  <a href="?pain=asset">?pain=asset</a>
+  <a href="?current=navman">?current=navman</a>
+</div>
+
+<!-- ===== Copy from here into a Webflow Embed element (see embed-snippet.html) ===== -->
+<div id="haddtrack-finder"></div>
+<script>
+(function () {
+  var APP = new URL('index.html', window.location.href).href; // on Webflow, use the full app address instead
+  var box = document.getElementById('haddtrack-finder');
+  var frame = document.createElement('iframe');
+  frame.src = APP + window.location.search;  // passes ?pain=... through to the app
+  frame.title = 'Haddtrack Solution Finder';
+  frame.style.cssText = 'display:block;width:100%;height:900px;border:0';
+  box.appendChild(frame);
+  var appOrigin = new URL(APP).origin;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== appOrigin || !e.data || e.data.source !== 'haddtrack-finder') return;
+    if (e.data.type === 'height') frame.style.height = e.data.data.height + 'px';
+    if (e.data.type === 'step') {
+      var top = frame.getBoundingClientRect().top;
+      if (top < 0) window.scrollTo({ top: window.scrollY + top - 80, behavior: 'smooth' });
+    }
+    if (e.data.type === 'booked') {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'haddtrack_demo_booked', bundle: e.data.data.recommendation.bundle });
+    }
+  });
+})();
+</script>
+<!-- ===== to here ===== -->
+
+<div class="fake-footer">Stand-in for the Webflow page footer</div>
+</body>
+</html>

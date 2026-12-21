@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the right fleet management solution | Haddtrack</title>
+<meta name="description" content="Answer a few quick questions and get a Navman fleet management recommendation built for your fleet, from Haddtrack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F1}
+a{color:#000000}a:hover{color:#283338}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;margin:0}
+p{margin:0}
+button,select,input{font-family:inherit}
+html:not(.ht-embedded) #ht-finder > div { min-height: 100vh; }
+html.ht-embedded, html.ht-embedded body { background: transparent; overflow: hidden; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #DAA627; outline-offset: 2px; }
+h1:focus { outline: none; }
+@media (max-width: 720px) {
+  #ht-finder main { padding: 20px 16px 48px !important; gap: 20px !important; }
+  #ht-finder [data-rail] { display: none !important; }
+  #ht-finder [data-card] { padding: 24px 18px !important; }
+  #ht-finder h1 { font-size: 28px !important; }
+  #ht-finder #booking { grid-template-columns: 1fr !important; }
+  #ht-finder #booking > * { grid-column: auto !important; }
+}
+</style>
+</head>
+<body>
+<div id="ht-finder"></div>
+<noscript><p style="font-family:Poppins,sans-serif;padding:24px">The Solution Finder needs JavaScript. Call Haddtrack on <a href="tel:1300423387">1300 423 387</a>.</p></noscript>
+<template id="ht-finder-template">
+<div style="font-family: Poppins, system-ui, sans-serif; color: #000000; background: #F4F5F1; ">
+
+<header data-standalone style="background: #000000; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="https://www.haddtrack.com.au" style="display: flex; align-items: center; text-decoration: none; padding: 4px 0" aria-label="Haddtrack home"><img src="assets/haddtrack-logo-white.svg" alt="Haddtrack — Safety &amp; Compliance Specialists" style="height: 52px; width: auto; display: block"></a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px">
+<span style="color: #BFBFBF">Prefer to talk?</span>
+<a href="tel:1300423387" style="color: #FFFFFF; font-weight: 600; padding: 12px 8px">1300 423 387</a>
+<a href="https://www.haddtrack.com.au" style="color: #E8E8E8; padding: 12px 8px">Exit</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<aside data-rail style="flex: 1 1 260px; max-width: 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6469; margin-bottom: 10px">Your answers</p>
+<sc-for list="{{rail}}" as="r">
+<button type="button" onClick="{{r.go}}" style="display: flex; gap: 12px; align-items: flex-start; text-align: left; background: {{r.bg}}; border: 0; border-radius: 12px; padding: 9px 12px; cursor: pointer; color: #000000; min-height: 44px">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: {{r.dot}}; color: {{r.dotText}}; border: 1.5px solid #000000">{{r.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-weight: 600; font-size: 14px">{{r.t}}</span><span style="font-size: 13px; color: #4A5459; line-height: 1.35">{{r.ans}}</span></span>
+</button>
+</sc-for>
+<div style="margin-top: 16px; padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DADDD6; font-size: 14px; line-height: 1.5; color: #4A5459">No obligation. You'll finish with a recommendation and the option to book a 30-minute TN360 demo built around your biggest challenge.</div>
+</aside>
+
+<section style="flex: 999 1 600px; min-width: 0">
+
+<sc-if value="{{showQ}}">
+<div data-card style="background: #FFFFFF; border: 1px solid #DADDD6; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #4A5459"><span style="font-weight: 600">Step {{stepNo}} of {{total}} · {{stage}}</span><span>{{hintMulti}}</span></div>
+<div style="height: 6px; background: #E6E8E2; border-radius: 3px"><div style="width: {{pct}}; height: 6px; background: {{accent}}; border-radius: 3px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="font-size: 36px; line-height: 1.12; letter-spacing: -0.02em">{{q}}</h1>
+<p style="font-size: 17px; color: #4A5459; line-height: 1.5">{{sub}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{opts}}" as="o">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; background: {{o.bg}}; border: 2px solid {{o.border}}; border-radius: 14px; padding: 18px; cursor: pointer; color: #000000; min-height: 88px">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 7px; border: 2px solid #000000; background: {{o.box}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-top: 1px; font-size: 13px; font-weight: 700">
+<sc-if value="{{o.showTick}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg></sc-if>{{o.rank}}
+</span>
+<span style="display: flex; flex-direction: column; gap: 5px"><span style="font-weight: 600; font-size: 17px">{{o.t}}</span><span style="font-size: 14px; color: #4A5459; line-height: 1.45">{{o.d}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #E6E8E2; padding-top: 22px">
+<button type="button" onClick="{{back}}" disabled="{{atStart}}" style="background: transparent; border: 1.5px solid #C9CEC6; border-radius: 999px; padding: 0 22px; height: 50px; font-weight: 600; font-size: 16px; color: #000000; cursor: pointer; opacity: {{backOpacity}}">← Back</button>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<sc-if value="{{needAnswer}}"><span style="font-size: 14px; color: #4A5459">Choose an option to continue</span></sc-if>
+<button type="button" onClick="{{next}}" disabled="{{needAnswer}}" style="background: #000000; color: #FFFFFF; border: 0; border-radius: 999px; padding: 0 26px; height: 50px; font-weight: 600; font-size: 16px; cursor: pointer; opacity: {{nextOpacity}}">{{nextLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showResult}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="background: #000000; color: #FFFFFF; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Your recommendation · {{industryLine}}</p>
+<h1 style="font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">{{bundle}}</h1>
+<p style="font-size: 19px; line-height: 1.5; color: #FFFFFF; max-width: 760px">{{painLine}}</p>
+<p style="font-size: 15px; line-height: 1.55; color: #BFBFBF; max-width: 760px">{{summary}}</p>
+</div>
+
+<div style="background: #FFF6D6; border: 1px solid #EED48A; border-radius: 16px; padding: 20px 24px; display: flex; gap: 14px; align-items: flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" style="flex: none; margin-top: 1px" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<p style="font-size: 16px; line-height: 1.5"><strong>{{timingHead}}</strong> {{timingBody}}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #DADDD6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-size: 20px; font-weight: 600">Navman hardware</h2>
+<sc-for list="{{hw}}" as="h">
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #E6E8E2; padding-top: 12px"><span style="font-weight: 600; font-size: 16px">{{h.name}}</span><span style="font-size: 14px; color: #4A5459; line-height: 1.5">{{h.why}}</span></div>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DADDD6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-size: 20px; font-weight: 600">TN360 software</h2>
+<sc-for list="{{sw}}" as="s">
+<div style="display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid #E6E8E2; padding-top: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.6" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span style="font-size: 15px; line-height: 1.45">{{s}}</span></div>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DADDD6; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-size: 20px; font-weight: 600">Haddtrack services</h2>
+<sc-for list="{{sv}}" as="v">
+<div style="display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid #E6E8E2; padding-top: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.6" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span style="font-size: 15px; line-height: 1.45">{{v}}</span></div>
+</sc-for>
+<a href="https://www.haddtrack.com.au" style="font-size: 14px; font-weight: 600; margin-top: auto; padding: 10px 0">About Haddtrack services →</a>
+</div>
+</div>
+
+<div style="background: #000000; color: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Next step</p>
+<h2 style="font-size: 30px; line-height: 1.15; letter-spacing: -0.01em">Book a 30-minute TN360 demo focused on {{pain1}}</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #D4D4D4">We'll show it working on a fleet like yours and run the numbers. If fuel, idling, one fatigue breach or one lost asset costs more than the subscription, it pays for itself.</p>
+<button type="button" onClick="{{restart}}" style="align-self: flex-start; background: transparent; border: 0; padding: 12px 0; font-weight: 600; font-size: 15px; text-decoration: underline; cursor: pointer; color: #FFFFFF">Start again</button>
+</div>
+<sc-if value="{{notSent}}">
+<form id="booking" novalidate style="flex: 2 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D4D4D4">Name<input type="text" name="name" autocomplete="name" style="height: 48px; border-radius: 8px; border: 1px solid #4A4A4A; background: #1C1C1C; color: #FFFFFF; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D4D4D4">Company<input type="text" name="company" autocomplete="organization" style="height: 48px; border-radius: 8px; border: 1px solid #4A4A4A; background: #1C1C1C; color: #FFFFFF; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D4D4D4">Work email<input type="email" name="email" autocomplete="email" style="height: 48px; border-radius: 8px; border: 1px solid #4A4A4A; background: #1C1C1C; color: #FFFFFF; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D4D4D4">Phone<input type="tel" name="phone" autocomplete="tel" style="height: 48px; border-radius: 8px; border: 1px solid #4A4A4A; background: #1C1C1C; color: #FFFFFF; padding: 0 14px; font-size: 16px"></label>
+<fieldset style="grid-column: span 2; border: 1px solid #4A4A4A; border-radius: 10px; padding: 12px 16px 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px">
+<legend style="font-size: 14px; color: #D4D4D4; padding: 0 6px">Who else should join?</legend>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 36px"><input type="checkbox" name="joiners" value="Operations" style="width: 18px; height: 18px">Operations</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 36px"><input type="checkbox" name="joiners" value="Safety / WHS" style="width: 18px; height: 18px">Safety / WHS</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 36px"><input type="checkbox" name="joiners" value="Finance" style="width: 18px; height: 18px">Finance</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 36px"><input type="checkbox" name="joiners" value="Owner / MD" style="width: 18px; height: 18px">Owner / MD</label>
+</fieldset>
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D4D4D4">When suits you?<select name="timing" style="height: 48px; border-radius: 8px; border: 1px solid #4A4A4A; background: #1C1C1C; color: #FFFFFF; padding: 0 12px; font-size: 16px"><option>This week</option><option>Next week</option><option>Before our renewal, audit or end of financial year</option></select></label>
+<sc-if value="{{formError}}"><p role="alert" style="grid-column: span 2; color: #FFD27A; font-size: 15px">{{formError}}</p></sc-if>
+<button type="button" onClick="{{send}}" style="grid-column: span 2; height: 52px; border: 0; border-radius: 999px; background: {{accent}}; color: #000000; font-weight: 600; font-size: 17px; cursor: pointer">Book my 30-minute demo</button>
+</form>
+</sc-if>
+<sc-if value="{{sent}}">
+<div style="flex: 2 1 440px; min-width: 0; background: #1C1C1C; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
+<h3 style="font-size: 22px; font-weight: 600">You're booked in — almost.</h3>
+<p style="font-size: 16px; line-height: 1.5; color: #D4D4D4">A Haddtrack specialist will call within {{responseTime}} to confirm a time and send the calendar invite. Your answers come with the booking, so you won't repeat yourself.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+</section>
+</main>
+</div>
+</template>
+<script src="finder.js"></script>
+</body>
+</html>

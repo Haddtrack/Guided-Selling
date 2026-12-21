@@ -1,0 +1,32 @@
+<!--
+  Haddtrack Solution Finder: Webflow embed
+  1. In Webflow, add an "Embed" (Code Embed) element where the finder should appear.
+  2. Paste everything below into it and save.
+  3. Change APP only if the app is hosted somewhere other than GitHub Pages.
+  Links such as /solution-finder?pain=nhvr pass the challenge through to the app.
+-->
+<div id="haddtrack-finder"></div>
+<script>
+(function () {
+  var APP = 'https://haddtrack.github.io/Guided-Selling/';
+  var box = document.getElementById('haddtrack-finder');
+  var frame = document.createElement('iframe');
+  frame.src = APP + window.location.search;
+  frame.title = 'Haddtrack Solution Finder';
+  frame.style.cssText = 'display:block;width:100%;height:900px;border:0';
+  box.appendChild(frame);
+  var appOrigin = new URL(APP).origin;
+  window.addEventListener('message', function (e) {
+    if (e.origin !== appOrigin || !e.data || e.data.source !== 'haddtrack-finder') return;
+    if (e.data.type === 'height') frame.style.height = e.data.data.height + 'px';
+    if (e.data.type === 'step') {
+      var top = frame.getBoundingClientRect().top;
+      if (top < 0) window.scrollTo({ top: window.scrollY + top - 80, behavior: 'smooth' });
+    }
+    if (e.data.type === 'booked') {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'haddtrack_demo_booked', bundle: e.data.data.recommendation.bundle });
+    }
+  });
+})();
+</script>
