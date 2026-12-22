@@ -21,16 +21,20 @@
   <a href="?pain=cameras">?pain=cameras</a>
   <a href="?pain=asset">?pain=asset</a>
   <a href="?current=navman">?current=navman</a>
+  <a href="?page=problem">Specific Problem page</a>
 </div>
 
 <!-- ===== Copy from here into a Webflow Embed element (see embed-snippet.html) ===== -->
 <div id="haddtrack-finder"></div>
 <script>
 (function () {
-  var APP = new URL('index.html', window.location.href).href; // on Webflow, use the full app address instead
+  var APP = new URL('./', window.location.href).href; // on Webflow, use the full app address instead
+  var q = new URLSearchParams(window.location.search);
+  var PAGE = q.get('page') === 'problem' ? 'problem.html' : '';  // on Webflow, set this directly
+  q.delete('page');
   var box = document.getElementById('haddtrack-finder');
   var frame = document.createElement('iframe');
-  frame.src = APP + window.location.search;  // passes ?pain=... through to the app
+  frame.src = APP + PAGE + (q.toString() ? '?' + q : '');  // passes ?pain=... through to the app
   frame.title = 'Haddtrack Solution Finder';
   frame.style.cssText = 'display:block;width:100%;height:900px;border:0';
   box.appendChild(frame);

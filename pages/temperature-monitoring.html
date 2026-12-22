@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature Monitoring - Solutions | Haddtrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#000000}a:hover{color:#DAA627}
+h1,h2,h3,p{margin:0}
+html.ht-embedded, html.ht-embedded body { overflow: hidden; }
+img { max-width: 100%; }
+@media (max-width: 720px) {
+  #ht-page h1 { font-size: 36px !important; }
+  #ht-page h2 { font-size: 26px !important; }
+  #ht-page section { padding-left: 16px !important; padding-right: 16px !important; }
+}
+</style>
+</head>
+<body>
+<div id="ht-page"></div>
+<template id="ht-page-template">
+<div style="font-family: Poppins, system-ui, sans-serif; color: #000000; background: #FFFFFF; ">
+
+<!-- HERO with header -->
+<section style="position: relative; background: #0B0B0B; color: #FFFFFF; overflow: hidden">
+<img src="../assets/pages/b9956dc079c1.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.66)"></div>
+<div style="position: relative">
+<div style="max-width: 860px; margin: 0 auto; padding: 96px 32px 104px; text-align: center; display: flex; flex-direction: column; gap: 20px; align-items: center">
+<h1 style="font-size: 54px; line-height: 1.15; font-weight: 300">Temperature <span style="font-weight: 600">Monitoring</span></h1>
+<p style="font-size: 17px; font-weight: 300; line-height: 1.65; color: #E8E8E8; max-width: 640px">Protect loads, limit loss and enhance your reputation, with real-time temperature and door data from every refrigerated vehicle in TN360.</p>
+</div>
+</div>
+</section>
+
+<!-- INTRO -->
+<section style="padding: 96px 32px 64px">
+<div style="max-width: 860px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 22px">
+<h2 style="font-size: 36px; font-weight: 600; line-height: 1.25">Complete Visibility Of Every Cold Load</h2>
+<p style="font-size: 16px; font-weight: 300; line-height: 1.75; color: #283338">Haddtrack fits Teletrac Navman wireless sensors that send temperature and door status straight to the TN360 platform. Measure air temperature from multiple positions to confirm refrigerated air is circulating properly and every compartment holds the temperature it needs.</p>
+<p style="font-size: 16px; font-weight: 300; line-height: 1.75; color: #283338">Combining temperature data with door monitoring gives you real-time visibility, so you can respond quickly to threshold breaches, make sure cargo is loaded at the right temperature and handle product to best practice.</p>
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section style="padding: 8px 32px 88px">
+<div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<sc-for list="{{benefits}}" as="b">
+<div style="border: 1px solid #DADDD6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 10px; text-align: center; align-items: center">
+<span style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid {{accent}}; display: flex; align-items: center; justify-content: center; color: #000000; font-weight: 600; font-size: 15px">{{b.n}}</span>
+<h3 style="font-size: 19px; font-weight: 600">{{b.t}}</h3>
+<p style="font-size: 15px; font-weight: 300; line-height: 1.6; color: #283338">{{b.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- OPTIONS -->
+<section style="background: #000000; color: #FFFFFF; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<h2 style="font-size: 34px; font-weight: 600; text-align: center">One Solution, Sized To Your Fleet</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px">
+<article style="border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/pages/6c026909cf1d.jpg" alt="Refrigerated van in city traffic" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Vans &amp; box trucks</p>
+<h3 style="font-size: 24px; font-weight: 600">Single Compartment</h3>
+<p style="font-size: 15px; font-weight: 300; line-height: 1.65; color: #D4D4D4">A simple setup using one wireless sensor that monitors temperature and door open or closed status, giving you oversight of temperature-controlled vans and box trucks.</p>
+</div>
+</article>
+<article style="border: 1px solid #4A4A4A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/pages/18dde04c8c8f.jpg" alt="Refrigerated semi-trailer on the highway" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Larger trailers</p>
+<h3 style="font-size: 24px; font-weight: 600">Multi Compartment</h3>
+<p style="font-size: 15px; font-weight: 300; line-height: 1.65; color: #D4D4D4">Up to 20 wireless temperature and humidity sensors plus a door sensor, with alert thresholds set by position, for complete oversight of multi-temperature loads. (Up to 20 sensors when connected to a VT202.)</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- SENSORS -->
+<section style="padding: 96px 32px 72px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<h2 style="font-size: 34px; font-weight: 600; text-align: center">The Sensors</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px">
+<sc-for list="{{sensors}}" as="s">
+<article style="border: 1px solid #DADDD6; border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 0 0 180px; height: 160px; background: #F1F1EF; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box"><img src="{{s.img}}" alt="{{s.t}}" style="display: block; max-width: 100%; max-height: 100%; object-fit: contain"></div>
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="font-size: 21px; font-weight: 600">{{s.t}}</h3>
+<p style="font-size: 14px; font-weight: 500; color: #5A6469">{{s.sub}}</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 300; line-height: 1.5; color: #283338">
+<sc-for list="{{s.specs}}" as="x"><li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.6" style="flex: none; margin-top: 3px" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>{{x}}</span></li></sc-for>
+</ul>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- IDEAL FOR -->
+<section style="padding: 24px 32px 40px">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+<h2 style="font-size: 30px; font-weight: 600">Ideal For</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<sc-for list="{{uses}}" as="u">
+<span style="border: 1px solid #DADDD6; border-radius: 999px; padding: 12px 22px; font-size: 15px; font-weight: 500">{{u}}</span>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- OTHER SOLUTIONS -->
+<section style="padding: 64px 32px 96px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<h2 style="font-size: 32px; font-weight: 600; text-align: center">Other Industry Solutions</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{others}}" as="o">
+<div style="border: 1px solid #DADDD6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="font-size: 20px; font-weight: 600">{{o.t}}</h3>
+<p style="font-size: 14px; font-weight: 300; line-height: 1.65; color: #283338">{{o.d}}</p>
+<a href="{{o.href}}" style="margin-top: auto; align-self: flex-start; font-size: 15px; font-weight: 600; padding: 8px 0">Learn More →</a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="background: #0B0B0B; color: #FFFFFF; padding: 72px 32px">
+<div style="max-width: 900px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 20px; align-items: center">
+<h2 style="font-size: 34px; font-weight: 600">Custom Solutions For Your Business</h2>
+<p style="font-size: 16px; font-weight: 300; color: #D4D4D4; line-height: 1.6">Tell us about your refrigerated fleet and we’ll recommend the right sensors and set them up for you.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center">
+<a href="https://www.haddtrack.com.au/contact" style="background: {{accent}}; color: #000000; text-decoration: none; padding: 15px 30px; border-radius: 999px; font-weight: 600; font-size: 16px">Let’s Get Started</a>
+<a href="tel:1300423387" style="color: #FFFFFF; font-weight: 600; font-size: 18px; padding: 12px 8px">1300 423 387</a>
+</div>
+</div>
+</section>
+
+
+</div>
+</template>
+<script src="../js/ht-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#DAA627',
+      benefits: [
+        { n: '01', t: 'Reduce Spoilage', d: 'Catch temperature breaches before loads are rejected.' },
+        { n: '02', t: 'Meet Regulations', d: 'Prove compliance with accurate temperature records.' },
+        { n: '03', t: 'Ensure Best Practice', d: 'Verify correct handling from load to delivery.' },
+        { n: '04', t: 'Secure Loads', d: 'Track where doors are opened to limit unauthorised access.' }
+      ],
+      sensors: [
+        { t: 'Wireless Temperature Sensor', sub: 'BLE 5.1 temperature & humidity sensor', img: '../assets/pages/832f501a863b.png', specs: ['Probe measures -40°C to +125°C on a 1 m cable', 'Accuracy ± 0.1–0.7°C; humidity ± 0.3–0.7% RH', 'IP67 rated, up to 200 m open-field range', 'Up to 20 sensors with a VT202, or 3 with an AT551'] },
+        { t: 'Wireless Door Sensor', sub: 'BLE 5.1 temperature & door sensor', img: '../assets/pages/639e2cc76e8e.png', specs: ['Real-time door open and closed status', 'Temperature accuracy ± 0.2°C', 'IP67 rated, up to 200 m open-field range', 'Works with VT202 and AT551 on TN360'] }
+      ],
+      uses: ['Refrigerated vans', 'Box trucks', 'Multi-temperature trailers', 'Food & grocery delivery', 'Temperature-sensitive freight', 'Cold-chain logistics'],
+      others: [
+        { t: 'Vehicle Monitoring', d: 'Real-time GPS tracking, compliance management software and safety reports.', href: 'https://www.haddtrack.com.au/solutions/vehicle-monitoring' },
+        { t: 'Driver Fatigue', d: 'Spot the early signs of fatigue and keep drivers safe on long shifts.', href: 'https://www.haddtrack.com.au/solutions/driver-fatigue' },
+        { t: 'Fuel-Tax Credits (FTC)', d: 'Accurate records to claim the Fuel Tax Credits you are entitled to.', href: 'https://www.haddtrack.com.au/solutions/fuel-tax-credits-ftc' },
+        { t: 'Electronic Work Diary', d: 'NHVR-approved digital work diaries that replace paper.', href: 'https://www.haddtrack.com.au/solutions/electronic-work-diary' }
+      ]
+    };
+  }
+}
+
+HT.mount(Component, 'ht-page-template', 'ht-page');
+</script>
+</body>
+</html>

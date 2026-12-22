@@ -2,17 +2,22 @@
   Haddtrack Solution Finder: Webflow embed
   1. In Webflow, add an "Embed" (Code Embed) element where the finder should appear.
   2. Paste everything below into it and save.
-  3. Change APP only if the app is hosted somewhere other than GitHub Pages.
+  3. PAGE: '' for the Solution Finder, 'problem.html' for the Specific Problem page, or one of the
+     product pages: 'pages/fatigue-compliance.html', 'pages/go-electronic.html',
+     'pages/dispatch-customer-etas.html', 'pages/asset-tracking.html',
+     'pages/temperature-monitoring.html', 'pages/starlink-wifi.html'.
+  4. Change APP only if the app is hosted somewhere other than GitHub Pages.
   Links such as /solution-finder?pain=nhvr pass the challenge through to the app.
 -->
 <div id="haddtrack-finder"></div>
 <script>
 (function () {
   var APP = 'https://haddtrack.github.io/Guided-Selling/';
+  var PAGE = '';  // '' = Solution Finder, 'problem.html' = Specific Problem page, 'pages/....html' = product page
   var box = document.getElementById('haddtrack-finder');
   var frame = document.createElement('iframe');
-  frame.src = APP + window.location.search;
-  frame.title = 'Haddtrack Solution Finder';
+  frame.src = APP + PAGE + window.location.search;
+  frame.title = !PAGE ? 'Haddtrack Solution Finder' : PAGE === 'problem.html' ? 'Haddtrack: what do you need to do?' : 'Haddtrack solution';
   frame.style.cssText = 'display:block;width:100%;height:900px;border:0';
   box.appendChild(frame);
   var appOrigin = new URL(APP).origin;
