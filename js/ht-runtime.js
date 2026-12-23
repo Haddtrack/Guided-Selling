@@ -8,7 +8,7 @@ const HT_CONFIG = {
   // Where the "Book my 30-minute demo" form is sent, as JSON (POST).
   // Leave empty while testing: the booking is only written to the browser console.
   // Examples: a Zapier/Make webhook, a Power Automate HTTP trigger, or your CRM's web-to-lead endpoint.
-  bookingEndpoint: '',
+  bookingEndpoint: 'https://hooks.zapier.com/hooks/catch/23018923/4ih0tyw/',
   // Shown after a booking: "A Haddtrack specialist will call within ___ ..."
   responseTime: '[RESPONSE TIME]',
   // Brand accent colour (buttons, progress bar).
@@ -74,7 +74,7 @@ const HT = (() => {
       if ((at.name === 'disabled' || at.name === 'checked') && m) { if (get(scope, m[1])) el.setAttribute(at.name, ''); continue; }
       el.setAttribute(at.name, text(at.value, scope));
     }
-    if (embedded && el.localName === 'a' && /^https?:/i.test(el.getAttribute('href') || '')) el.setAttribute('target', '_top');
+    if (embedded && el.localName === 'a' && !el.hasAttribute('target') && /^https?:/i.test(el.getAttribute('href') || '')) el.setAttribute('target', '_top');
     node.childNodes.forEach((ch) => proc(ch, scope, el));
     out.appendChild(el);
   }

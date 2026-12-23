@@ -3,6 +3,7 @@
  * this.P = challenges and their bundles, this.S = the steps in order, build() = the recommendation.
  * Needs js/ht-runtime.js loaded first.
  */
+const HT_SAVE_KEY = 'haddtrack-finder-progress';
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -82,12 +83,34 @@ class Component extends DCLogic {
     ];
     this.state = { step: 0, a: this.blank(), sent: false, contact: null, editing: false, contactError: '' };
   }
+  // Progress is saved in this browser so a visitor who leaves (e.g. to "Choose my problem")
+  // and comes back carries on from the same step. Kept for 24 hours; cleared on Start again.
+  saveProgress() {
+    try {
+      const { step, a, contact, sent, leadId } = this.state;
+      localStorage.setItem(HT_SAVE_KEY, JSON.stringify({ t: Date.now(), step, a, contact, sent, leadId }));
+    } catch (e) {}
+  }
+  loadProgress() {
+    try {
+      const d = JSON.parse(localStorage.getItem(HT_SAVE_KEY) || 'null');
+      if (!d || Date.now() - d.t > 24 * 3600 * 1000 || d.sent || !d.a) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+  setState(patch) { super.setState(patch); this.saveProgress(); }
   componentDidMount() {
     // Start state from the page address, e.g. ?pain=nhvr or ?current=navman (see README)
     const q = new URLSearchParams(window.location.search);
     const pain = q.get('pain'), current = q.get('current');
-    if (pain) {
-      const ps = this.S.find((s) => s.key === 'pains');
+    const saved = this.loadProgress();
+    const ps = this.S.find((s) => s.key === 'pains');
+    if (saved) {
+      // Carry on where they left off; a challenge passed in the address is ticked as well.
+      const a = { ...this.blank(), ...saved.a };
+      if (pain && ps.opts.some((o) => o.id === pain) && !a.pains.includes(pain)) a.pains = [...a.pains, pain];
+      this.setState({ a, step: Math.min(saved.step || 0, this.S.length), contact: saved.contact || null, leadId: saved.leadId || null });
+    } else if (pain) {
       if (ps.opts.some((o) => o.id === pain)) this.setState({ a: { ...this.blank(), pains: [pain] }, step: 0 });
     } else if (current) {
       const first = this.S.find((s) => s.key === 'current');
@@ -129,14 +152,31 @@ class Component extends DCLogic {
       recommendation: { bundle: (this.P[this.state.a.pains[0]] || {}).bundle || 'Fleet essentials package', hardware: r.hw, software: r.sw, services: r.sv },
       page: document.referrer || window.location.href, submittedAt: new Date().toISOString() };
   }
+  // One reference per visitor journey, so a booking can be matched to its lead (e.g. in the Lead Log).
+  leadId() {
+    if (!this.state.leadId) this.state.leadId = 'HT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    return this.state.leadId;
+  }
+  // Flat fields (one value each) so Zapier, Power Automate or a spreadsheet can map them straight to columns.
+  flatten(type, d) {
+    const c = d.contact || {}, r = d.recommendation || {}, b = d.booking || {}, list = (x) => (x || []).map((i) => (typeof i === 'string' ? i : i.name)).join('; ');
+    const f = { type, lead_id: this.leadId(), submitted_at: d.submittedAt, name: c.name || '', company: c.company || '', email: c.email || '', phone: c.phone || '',
+      package: r.bundle || '', hardware: list(r.hardware), software: list(r.software), services: list(r.services),
+      booking_joiners: (b.joiners || []).join('; '), booking_timing: b.timing || '', page: d.page || '' };
+    const given = {}; (d.labels || []).forEach((l) => { given[l.question] = l.answer || ''; });
+    this.S.forEach((q) => { f['answer_' + q.short.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')] = given[q.short] || ''; });
+    f.answers_summary = (d.labels || []).map((l) => l.question + ': ' + l.answer).join(' | ');
+    return f;
+  }
   // Sends a lead or booking to HT_CONFIG.bookingEndpoint and tells the host page. Resolves true if it was delivered (or no endpoint is set).
+  // It is sent as an ordinary form post (no JSON header) so services like Zapier accept it straight from the browser.
   async post(type, data) {
-    const body = { type, ...data };
+    const body = { type, leadId: this.leadId(), ...data };
     HT.notify(type === 'lead' ? 'lead' : 'booked', body);
     if (!HT_CONFIG.bookingEndpoint) { console.info('[Haddtrack finder] No bookingEndpoint set, so this ' + type + ' was not sent anywhere:', body); return true; }
     try {
-      const res = await fetch(HT_CONFIG.bookingEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      return res.ok;
+      const res = await fetch(HT_CONFIG.bookingEndpoint, { method: 'POST', body: new URLSearchParams(this.flatten(type, data)) });
+      return res.ok || res.type === 'opaque';
     } catch (e) { return false; }
   }
   blank() { return { assets: [], industry: null, size: null, pains: [], rules: [], current: null, impact: null, help: null }; }
@@ -239,7 +279,7 @@ class Component extends DCLogic {
       submitContact: () => this.submitContact(),
       contactBack: () => this.setState(contact ? { editing: false, contactError: '', contactDraft: null } : { step: V[V.length - 1], contactError: '', contactDraft: null }),
       editContact: () => this.setState({ editing: true }),
-      restart: () => this.setState({ step: 0, a: this.blank(), sent: false, formError: '' }),
+      restart: () => this.setState({ step: 0, a: this.blank(), sent: false, formError: '', leadId: null }),
       send: () => this.sendBooking(), formError: this.state.formError || '', responseTime: HT_CONFIG.responseTime, problemUrl: HT_CONFIG.problemUrl, showWifi: a.pains.includes('satellite'), wifiUrl: HT_CONFIG.starlinkWifiUrl };
     const empty = { hw: [], sw: [], sv: [], bundle: '', summary: '', painLine: '', pain1: '', industryLine: '', timingHead: '', timingBody: '' };
     if (done) {
